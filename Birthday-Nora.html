@@ -998,6 +998,10 @@ html[lang=ar] .scSig{white-space:nowrap;font:700 24px/1.2 'Dancing Script','Grea
 html[lang] .scMus{display:block;margin:16px auto 2px;border:1px solid rgba(184,138,62,.55);background:rgba(255,255,255,.75);color:#8a4a68;border-radius:999px;padding:8px 16px;font:600 12.5px 'Poppins',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html[lang=ar] .scMus{font:600 13px 'Cairo',sans-serif}
 .scMus.gone{display:none!important}
+
+html[lang] .scNote{position:fixed;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none;font:500 10.5px/1.2 'Poppins',sans-serif;letter-spacing:.3px;color:rgba(138,74,104,.5)}
+html[lang=ar] .scNote{font:500 11px/1.3 'Cairo',sans-serif;letter-spacing:0}
+.scNote[hidden]{display:none!important}
 </style>
 </head><body class="lock">
 <canvas id="amb" aria-hidden="true"></canvas>
@@ -1077,6 +1081,7 @@ html[lang=ar] .scMus{font:600 13px 'Cairo',sans-serif}
   </div>
 </section>
 
+<div class="scNote" id="scNote" data-i18n="scNote" hidden>Opens only on Sundays</div>
 <section class="screen" id="sc">
   <div class="wait" id="closedCard">
     <div class="w-badge"><i></i><span data-i18n="scBadge">CHAPTER 20 · CLOSED</span></div>
@@ -1218,7 +1223,7 @@ en:{
  cvTitle:`Tap the circle to add your photo`,incWish:`Print my 20th wish on card ✨`,zoom:`Zoom`,horiz:`Horizontal`,vert:`Vertical`,pReset:`Reset photo`,photoAdd:`Add your photo`,photoChange:`Change photo`,
  saveCard:`Save image`,shareCard:`Share`,printCard:`Print`,wa:`Say thanks`,waMsg:`Thank uuu, made my day 🤍`,replay:`Replay`,
  secretSmall:`✦ Secret Note`,langAria:`Switch language`,
- scBadge:`CHAPTER 20 · CLOSED`,scTitle:`Chapter 20 · closed`,scMsg:`Thanks for opening it. If anything here felt like too much, it was only ever meant softly. Wishing you a calm, happy year 🤍`,scLine:`There's only one you.`,scMus:`♪ Tap to play the song`,scSign:`no one else is going to do it for you`
+ scBadge:`CHAPTER 20 · CLOSED`,scTitle:`Chapter 20 · closed`,scMsg:`Thanks for opening it. If anything here felt like too much, it was only ever meant softly. Wishing you a calm, happy year 🤍`,scLine:`There's only one you.`,scNote:`Opens only on Sundays`,scMus:`♪ Tap to play the song`,scSign:`no one else is going to do it for you`
 },
 ar:{
  title:`عشان نرمين`,
@@ -1248,7 +1253,7 @@ ar:{
  cvTitle:`دوسي على الدايرة عشان تحطي صورتك`,incWish:`اطبعي أمنية الـ 20 على الكارت ✨`,zoom:`التقريب`,horiz:`الأفقي`,vert:`الارتفاع`,pReset:`رجّعي الصورة زي ما كانت`,photoAdd:`حطي صورتك`,photoChange:`غيّري الصورة`,
  saveCard:`احفظي الصورة`,shareCard:`مشاركة`,printCard:`طباعة`,wa:`قولي شكراً`,waMsg:`شكراً بجد، فرحتني أوي 🤍`,replay:`عيدي من الأول`,
  secretSmall:`✦ رسالة سرية`,langAria:`تغيير اللغة`,
- scBadge:`سنة 20 · اتقفلت`,scTitle:`سنة 20 · اتقفلت`,scMsg:`شكراً إنك فتحتيها. ولو في أي حاجة فيها حسّستك إنها زيادة، فكانت دايماً بنية هادية. أتمنالك سنة هادية وسعيدة 🤍`,scLine:`مفيش منك غير واحدة ✦`,scMus:`♪ اضغطي لتشغيل الأغنية`,scSign:`Ogta7.8.88`
+ scBadge:`سنة 20 · اتقفلت`,scTitle:`سنة 20 · اتقفلت`,scMsg:`شكراً إنك فتحتيها. ولو في أي حاجة فيها حسّستك إنها زيادة، فكانت دايماً بنية هادية. أتمنالك سنة هادية وسعيدة 🤍`,scLine:`مفيش منك غير واحدة ✦`,scNote:`بتفتح يوم الأحد بس`,scMus:`♪ اضغطي لتشغيل الأغنية`,scSign:`Ogta7.8.88`
 }};
 const _t=k=>{const v=I18N[LANG]&&I18N[LANG][k];return v!=null?v:(I18N.en[k]!=null?I18N.en[k]:k)};
 const TITLE={
@@ -2401,12 +2406,13 @@ if(Date.now()>=POST_BDAY.getTime()&&$('memRibbon'))$('memRibbon').classList.remo
 /* loop */
 sizeArena();resetG();addEventListener('resize',()=>{if(scene==='s2')sizeArena()});
 applyLang(LANG,false);
-/* page closes itself one week after the birthday (add ?preview to the URL to bypass) */
-const CLOSE=new Date('2026-12-03T00:00:00+02:00');
-if(Date.now()>=CLOSE.getTime()&&!/preview/.test(location.search)){
+/* the page opens only on Sundays (Cairo time), the day she was born; any other day shows the closed screen (add ?preview to the URL to bypass) */
+const isSunday=(()=>{try{return new Date().toLocaleDateString('en-US',{weekday:'short',timeZone:'Africa/Cairo'})==='Sun'}catch(e){return new Date().getDay()===0}})();
+if(!isSunday&&!/preview/.test(location.search)){
   document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active','leaving'));
   $('sc').classList.add('active');scene='sc';
   /* the song needs one tap (browsers block autoplay): the button, or any first tap, starts it */
+  $('scNote').hidden=false;
   const sm=$('scMus');
   sm.onclick=()=>startMusic();
   document.addEventListener('click',()=>startMusic(),{once:true});
