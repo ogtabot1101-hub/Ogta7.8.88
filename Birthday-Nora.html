@@ -958,7 +958,7 @@ html[lang] .wh-seal{animation:whBeat 2.4s ease-in-out infinite}
 html.lite .w-hearts i.cur,html.lite .wh-seal{animation:none!important}
 </style>
 <style id="wait-v3-css">
-html[lang] .cd2{display:none}
+html[lang] .cd2,html[lang] .frs{display:none}
 html[lang] .w-glass{display:flex;flex-direction:column;align-items:center;margin:4px auto 12px}
 html[lang] .hg{width:30px;height:44px;overflow:visible;display:block}
 html[lang] .hg-top,html[lang] .hg-bot{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.2s ease}
@@ -969,8 +969,8 @@ html[lang] .hg.dry .hg-stream{display:none}
 @keyframes hgFall{to{stroke-dashoffset:-4}}
 html[lang] .wait.near .hg{animation:hgTurn 1.3s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes hgTurn{from{transform:rotate(180deg)}to{transform:none}}
-html[lang] .wmsg{margin:4px 0 0;font:500 11px/1.3 'Quicksand','Poppins',sans-serif;letter-spacing:.04em;color:rgba(140,90,110,.72)}
-html[lang=ar] .wmsg{font:600 12px/1.4 'Tajawal','Cairo',sans-serif;letter-spacing:0}
+html[lang] .wmsg{margin:8px 0 0;font:600 13.5px 'Quicksand','Poppins',sans-serif;color:#8c5a6e}
+html[lang=ar] .wmsg{font:700 15px 'Tajawal','Cairo',sans-serif}
 html[lang] .wmini{display:none;margin-top:8px;font:700 24px/1 'Poppins',sans-serif;letter-spacing:.06em;color:var(--berry);font-variant-numeric:tabular-nums;direction:ltr}
 html[lang] .wait.near .wmini{display:block;animation:wmIn .8s ease both}
 @keyframes wmIn{from{opacity:0;transform:translateY(6px)}}
@@ -989,7 +989,59 @@ body.waitmode .gold-dust i,
 body.waitmode #sw .w-petals i,
 body.waitmode #sw .w-aurora i{animation-play-state:paused!important;will-change:auto!important}
 body.waitmode .gold-dust{transform:none!important}
-
+</style>
+<style id="ny-css">
+body.nyon .lockbg,body.nyon #amb,body.nyon .gold-dust{display:none!important}
+#ny{position:fixed;inset:0;z-index:18;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:calc(74px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));color:#f6efe3;text-align:center;
+background:radial-gradient(120% 70% at 50% 0%,#33237a 0%,#17164a 46%,#080a24 100%);font-family:'Poppins','Tajawal',system-ui,sans-serif;animation:nyIn .9s ease both}
+#ny[hidden]{display:none}
+html[lang=ar] #ny{font-family:'Tajawal','Cairo',sans-serif}
+@keyframes nyIn{from{opacity:0}}
+#ny .ns{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#ny .ns i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3c4;box-shadow:0 0 8px #f7cf68;opacity:.25;animation:nyTw 3.4s ease-in-out infinite alternate}
+@keyframes nyTw{to{opacity:.95}}
+html.lite #ny .ns i{animation:none;opacity:.6}
+#nyfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#ny .nc{position:relative;z-index:2;width:100%;max-width:400px;margin:auto;padding:30px 22px 24px;border-radius:30px;background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(231,176,74,.45);box-shadow:0 30px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18)}
+#ny .nb{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:30px;border:1px solid rgba(231,176,74,.5);font:600 10.5px 'Poppins',sans-serif;letter-spacing:.22em;color:#f7d694}
+#ny .nb i{width:7px;height:7px;border-radius:50%;background:#f7cf68;box-shadow:0 0 8px #f7cf68}
+#ny .ny27{margin:14px 0 4px;font:italic 700 clamp(64px,22vw,92px)/1 'Playfair Display',Georgia,serif;background:linear-gradient(100deg,#fff3c4,#e7b04a 55%,#f58aa8);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em}
+#ny .ny27.big{font-size:clamp(84px,28vw,120px)}
+#ny h2{font:italic 600 30px/1.15 'Cormorant Garamond',Georgia,serif;color:#fff7ee;margin:4px 0 8px}
+html[lang=ar] #ny h2{font:700 28px/1.3 'Amiri','Cairo',serif}
+#ny p{font-size:14px;line-height:1.7;color:#e6dcf0;margin:6px auto 0;max-width:310px}
+#ny .nt{display:flex;gap:8px;justify-content:center;margin:20px 0 6px;direction:ltr}
+#ny .nt div{flex:1;max-width:76px;padding:10px 0 8px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(231,176,74,.35)}
+#ny .nt b{display:block;font:700 26px/1.1 'Poppins',sans-serif;color:#fff7ee;font-variant-numeric:tabular-nums}
+#ny .nt small{display:block;margin-top:3px;font:600 9px 'Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f7cf68}
+#ny .nbtn{margin-top:18px;border:0;padding:13px 28px;border-radius:50px;font:600 15px 'Poppins','Tajawal',sans-serif;color:#2a1450;background:linear-gradient(135deg,#fff3c4,#e7b04a);box-shadow:0 10px 26px rgba(231,176,74,.35);cursor:pointer;touch-action:manipulation}
+#ny .nbtn:active{transform:scale(.95)}
+#ny .nbtn.gh{background:rgba(255,255,255,.08);color:#f6efe3;border:1px solid rgba(231,176,74,.45);box-shadow:none}
+#ny .nrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#ny .nlink{margin-top:14px;background:none;border:0;color:#f7d694;font:600 13px 'Poppins','Tajawal',sans-serif;text-decoration:underline;cursor:pointer}
+#ny .nhint{font-size:12px!important;color:#b9acd0!important;margin-top:12px!important}
+#ny .nin{width:100%;margin-top:4px;padding:14px 16px;border-radius:18px;border:1px solid rgba(231,176,74,.5);background:rgba(255,255,255,.09);color:#fff7ee;font:500 16px "Poppins","Tajawal",sans-serif;outline:0;text-align:center}
+#ny .nin:focus{border-color:#f7cf68;box-shadow:0 0 0 3px rgba(247,207,104,.2)}
+#ny .nin::placeholder{color:#a99cc4}
+#ny .pe{font-size:44px;margin:2px 0 6px}
+#ny .pc{font:600 11px "Poppins",sans-serif;letter-spacing:.2em;color:#f7d694}
+#ny .ndots{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+#ny .ndots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}
+#ny .ndots i.on{background:#f7cf68;box-shadow:0 0 8px #f7cf68}
+#ny .nq{font:italic 600 26px/1.2 'Cormorant Garamond',Georgia,serif!important;color:#fff7ee!important;margin:0 auto 16px!important}
+html[lang=ar] #ny .nq{font:700 24px/1.4 'Amiri','Cairo',serif!important}
+#ny .ngrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ny .nopt{padding:16px 8px;border-radius:20px;border:1px solid rgba(231,176,74,.4);background:rgba(255,255,255,.07);color:#fff7ee;font:600 14px 'Poppins','Tajawal',sans-serif;cursor:pointer;touch-action:manipulation;transition:transform .2s,background .2s}
+#ny .nopt span{display:block;font-size:28px;margin-bottom:6px}
+#ny .nopt.sel{background:linear-gradient(135deg,#f7d694,#e7b04a);color:#2a1450;transform:scale(1.05)}
+#ny canvas#nyCard{width:min(100%,330px);height:auto;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);margin-top:6px}
+#nyBig{position:fixed;inset:0;z-index:4;display:none;align-items:center;justify-content:center;pointer-events:none;font:italic 700 min(60vw,260px)/1 'Playfair Display',Georgia,serif;color:#fff3c4;text-shadow:0 0 50px rgba(247,207,104,.8);background:rgba(8,10,36,.7)}
+#nyBig.on{display:flex}
+#nyBig b{font:inherit;animation:nyPop 1s ease-out both}
+@keyframes nyPop{from{transform:scale(1.5);opacity:0}25%{opacity:1}to{transform:scale(.9);opacity:.4}}
+@media (prefers-reduced-motion:reduce){#ny .ns i,#nyBig b{animation:none}}
+</style>
+<style id="sc-css">
 html[lang] .scLine{margin:12px 0 0;font:italic 600 17px/1.3 'Cormorant Garamond',serif;color:#8a4a68;text-align:center;letter-spacing:.2px}
 html[lang=ar] .scLine{font:600 15px/1.6 'Cairo',sans-serif;font-style:normal}
 html[lang] .scSig{display:block;margin-top:8px;text-align:center;white-space:normal;font:400 30px/1.15 'Mrs Saint Delafield','Great Vibes',cursive;background:linear-gradient(120deg,#6b2342,#c9457a,#b88a3e);-webkit-background-clip:text;background-clip:text;color:transparent;padding:4px 6px 2px}
@@ -1002,6 +1054,7 @@ html[lang=ar] .scMus{font:600 13px 'Cairo',sans-serif}
 html[lang] .scNote{position:fixed;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none;font:500 10.5px/1.2 'Poppins',sans-serif;letter-spacing:.3px;color:rgba(138,74,104,.5)}
 html[lang=ar] .scNote{font:500 11px/1.3 'Cairo',sans-serif;letter-spacing:0}
 .scNote[hidden]{display:none!important}
+html[lang] #sc .frs{display:flex}
 </style>
 </head><body class="lock">
 <canvas id="amb" aria-hidden="true"></canvas>
@@ -1031,6 +1084,7 @@ html[lang=ar] .scNote{font:500 11px/1.3 'Cairo',sans-serif;letter-spacing:0}
       <div class="dw" id="dw"><div class="dots" id="dots"><span></span><span></span><span></span><span></span></div></div>
       <div class="keypad" id="keypad"></div>
       <div class="small" id="hint">Hint: your birthday (day &amp; month)</div>
+      <div class="small" id="hintNy" style="margin-top:7px"></div>
     </div>
   </div>
 </section>
@@ -1449,7 +1503,7 @@ function press(k){if(busy)return;
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<entered.length));
   if(entered.length<4)return;
   busy=true;
-  if(entered===CODE||entered===TEST_CODE){vibe([50,40,80]);burst();window.vaultIn&&vaultIn();setTimeout(()=>{if(entered!==TEST_CODE&&early()){clearPin();wTick();show('sw')}else{clearPin();show('s2')}window.vaultOut&&vaultOut();busy=false},950)}
+  if(window.nyCode&&(entered===window.nyCode||entered===window.nyTestCode)){vibe([50,40,80]);burst();const nyForce=entered===window.nyTestCode;window.vaultIn&&vaultIn();setTimeout(()=>{clearPin();window.nyOpen(nyForce);window.vaultOut&&vaultOut();busy=false},950)}else if(entered===CODE||entered===TEST_CODE){vibe([50,40,80]);burst();window.vaultIn&&vaultIn();setTimeout(()=>{if(entered!==TEST_CODE&&early()){clearPin();wTick();show('sw')}else if(entered!==TEST_CODE&&window.closedGate&&!closedGate.isOpen()){clearPin();closedGate.show()}else{clearPin();show('s2')}window.vaultOut&&vaultOut();busy=false},950)}
   else{vibe([80,50,80]);++wrong;
     const d=$('dots');d.classList.add('shake','bad');hintMsg('hintBad');
     setTimeout(()=>{d.classList.remove('shake','bad');clearPin();busy=false},650)}}
@@ -2406,19 +2460,6 @@ if(Date.now()>=POST_BDAY.getTime()&&$('memRibbon'))$('memRibbon').classList.remo
 /* loop */
 sizeArena();resetG();addEventListener('resize',()=>{if(scene==='s2')sizeArena()});
 applyLang(LANG,false);
-/* the page opens only on Sundays (Cairo time), the day she was born; any other day shows the closed screen (add ?preview to the URL to bypass) */
-const isSunday=(()=>{try{return new Date().toLocaleDateString('en-US',{weekday:'short',timeZone:'Africa/Cairo'})==='Sun'}catch(e){return new Date().getDay()===0}})();
-if(!isSunday&&!/preview/.test(location.search)){
-  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active','leaving'));
-  $('sc').classList.add('active');scene='sc';
-  /* the song needs one tap (browsers block autoplay): the button, or any first tap, starts it */
-  $('scNote').hidden=false;
-  const sm=$('scMus');
-  sm.onclick=()=>startMusic();
-  document.addEventListener('click',()=>startMusic(),{once:true});
-  bgm.addEventListener('play',()=>sm.classList.add('gone'));
-  bgm.addEventListener('error',()=>sm.classList.add('gone'));
-}
 let prev=performance.now();
 (function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;clock+=dt;
   if(scene==='s2'){stepArena(dt);drawArena()}
@@ -2616,7 +2657,7 @@ if(typeof _show==='function')window.show=function(id){const cur=document.querySe
     px+=(tx-px)*.06;py+=(ty-py)*.06;
     const sc=scene;if(sc==='s2'||sc==='s3'){if(!cleared){ax.clearRect(0,0,AW,AH);cleared=true}frozen=false;return}
     /* waiting screen: paint the ambient bokeh ONCE, then stop redrawing */
-    if(sc==='sw'){if(!frozen){draw(ms/1000);frozen=true}return}
+    if(sc==='sw'||sc==='ny'){if(!frozen){draw(ms/1000);frozen=true}return}
     frozen=false;cleared=false;if(ms-(window.__ld||0)>33){window.__ld=ms;draw(ms/1000)}})(0);
 })();
 })();
@@ -2641,6 +2682,175 @@ if(typeof _show==='function')window.show=function(id){const cur=document.querySe
     addEventListener('pointermove',e=>{if(scene!=='sw')return;aim(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
     addEventListener('deviceorientation',e=>{if(scene!=='sw'||e.gamma==null||e.beta==null)return;aim(e.gamma/28,(e.beta-50)/28)},{passive:true});
   }
+})();
+</script>
+<script id="ny-js">
+(function(){
+'use strict';
+const NY_CODE='2027',NY_UNLOCK=new Date('2027-01-01T00:00:00+02:00').getTime(),KEY='nora_ny27',NY_CD=NY_UNLOCK-2*864e5/* countdown page shows only in the last 2 days */,R=Math.random;
+window.nyCode=NY_CODE;window.nyTestCode='1101'/* TEST: opens New Year page directly, skips the date gate. delete before sending */;
+const Q=[
+ {k:{en:'Vibe',ar:'مزاج السنة'},q:{en:'The vibe of my year',ar:'مزاج سنتي'},o:[['🌿','Calm','هادي'],['✨','Glowing','مشعشع'],['🧭','Adventurous','مغامرة'],['🧸','Cozy','دافي']]},
+ {k:{en:'Place',ar:'مكان'},q:{en:'A place I’d love to see',ar:'مكان نفسي أزوره'},o:[['🌊','By the sea','عند البحر'],['🏔️','Mountains','الجبال'],['🌃','City lights','أنوار المدينة'],['🗺️','Somewhere new','مكان جديد']]},
+ {k:{en:'Treat',ar:'حاجة حلوة'},q:{en:'My go-to treat',ar:'مزاجي الحلو'},o:[['☕','Coffee','قهوة'],['🍫','Chocolate','شوكولاتة'],['🍦','Ice cream','آيس كريم'],['🍕','Pizza','بيتزا']]},
+ {k:{en:'Sound',ar:'صوت السنة'},q:{en:'The sound of my year',ar:'صوت سنتي'},o:[['🎧','Chill','هادية'],['💃','Pop','بوب'],['🎻','Classics','كلاسيكيات'],['🎲','Surprise me','فاجئني']]},
+ {k:{en:'New',ar:'جديد'},q:{en:'Something new to try',ar:'حاجة جديدة أجربها'},o:[['🎨','Create','أبدع'],['📚','Learn','أتعلم'],['🏃‍♀️','Move','أتحرك'],['🛋️','Rest more','أرتاح أكتر']]}];
+const S={en:{eye:'2027 · LOADING',wt:'Almost midnight',ws:'Come back when the clock hits zero.. no rush, it’s just a little something ✨',d:'days',h:'hours',m:'min',s:'sec',back:'Back',
+ it:'Happy New Year, Nrmeen',is:'Wishing you a calm, bright and beautiful 2027 🤍',go:'Shape your 2027',free:'No right answers.. skip anything you like',skip:'Skip',
+ rt:'Nrmeen’s 2027',save:'Save image',share:'Share',wa:'Tell me what you picked 💬',done:'Done',opt:'Replying is totally optional 🤍',empty:'2027 is a blank page..|yours to write ✨',of:'my picks for the year',foot:'made for you 🤍',name:'NRMEEN’S',wam:'My 2027 picks: '},
+ ar:{eye:'2027 · بتحمل',wt:'قربنا من نص الليل',ws:'ارجعي لما العداد يوصل صفر.. من غير استعجال، حاجة صغيرة بس ✨',d:'يوم',h:'ساعة',m:'دقيقة',s:'ثانية',back:'رجوع',
+ it:'كل سنة وإنتي طيبة يا نرمين',is:'بتمنالك 2027 هادية ومنوّرة وحلوة 🤍',go:'اختاري 2027 بتاعتك',free:'مفيش إجابة غلط.. اتخطي أي حاجة تحبي',skip:'تخطي',
+ rt:'2027 بتاعة نرمين',save:'احفظي الصورة',share:'مشاركة',wa:'قوليلي اخترتي إيه 💬',done:'تمام',opt:'الرد اختياري تماماً 🤍',empty:'2027 صفحة بيضا..|إنتي اللي هتكتبيها ✨',of:'اختياراتي للسنة',foot:'معمولة مخصوص ليكي 🤍',name:'نرمين',wam:'اختياراتي لـ 2027: '}};
+const NY_IG='ogta7.8.88'/* your Instagram username, no @ (leave empty to hide the Instagram button) */,SENT='nora_ny27_sent',ANS='nora_ny27_ans';
+const PQ=[
+ {e:'🎵',s:{en:'Song / singer',ar:'أغنية / مطرب'},q:{en:'A song or singer you love right now?',ar:'أغنية أو مطرب بتحبيه الفترة دي؟'},p:{en:'write here',ar:'اكتبي هنا'}},
+ {e:'🍽️',s:{en:'Food / drink',ar:'أكل / مشروب'},q:{en:'Your favorite food or drink?',ar:'أكلتك أو مشروبك المفضل؟'},p:{en:'write what you like',ar:'اكتبي اللي تحبيه'}},
+ {e:'🎨',s:{en:'Color',ar:'لون'},q:{en:'A color you love?',ar:'لون بتحبيه؟'},p:{en:'any color',ar:'أي لون'}},
+ {e:'📺',s:{en:'Watching',ar:'بتتفرجي على'},q:{en:'A show, movie or anime you love watching?',ar:'مسلسل أو فيلم أو أنمي أو برنامج بتحبي تتفرجي عليه؟'},p:{en:'one you can rewatch',ar:'اللي ممكن تعيديه كل شوية'}},
+ {e:'🎮',s:{en:'Free time',ar:'وقت الفراغ'},q:{en:'In your free time, what do you like doing besides your phone? (a game, sport, book..)',ar:'في وقت فراغك، بتحبي تعملي إيه غير التليفون؟ (لعبة، رياضة، كتاب..)'},p:{en:'one or more',ar:'واحدة أو أكتر'}},
+ {e:'⭐',s:{en:'Stars / YouTuber',ar:'مشاهير / يوتيوبر'},q:{en:'Celebrities or YouTubers you love?',ar:'مشاهير أو يوتيوبر بتحبيهم؟'},p:{en:'actor, singer, athlete, YouTuber..',ar:'ممثل، مطرب، لاعب، يوتيوبر..'}},
+ {e:'✨',s:{en:'2027 wish',ar:'أمنية 2027'},q:{en:'One thing you want in 2027?',ar:'حاجة نفسك فيها في 2027؟'},p:{en:'big or small',ar:'كبيرة أو صغيرة'}}];
+const PS={en:{eye:'2027 · FOR YOU',it:'Help me prepare your 2027',is:'A few easy questions about things you like, so I can make your New Year’s Eve surprise something you’ll love 🤍',note:'Answer only what you want. No wrong answers, and you can skip any question.',go:'Let’s go',next:'Next',skip:'Skip',prev:'Back',
+  sd:'All done 🤍',sp:'Send me your answers on any app you like:',wa:'WhatsApp',ig:'Instagram',cp:'Copy text',cpd:'Copied 📋 paste it in the chat',cpf:'Press and hold the text above to copy it 📋',edit:'Edit answers',opt:'Only if you want to 🤍',
+  sent:'Thank you 🤍 your answers are shaping the surprise. See you at midnight ✨',hi:'my answers 🎆',none:'still thinking 🙂',hint:'🎆 New Year’s Eve has its own code: the year about to begin'},
+ ar:{eye:'2027 · ليكي',it:'ساعديني أجهّز 2027 بتاعتك',is:'كام سؤال خفيف عن حاجات بتحبيها، عشان أجهّز لك مفاجأة آخر السنة تعجبك 🤍',note:'جاوبي على اللي نفسك فيه بس. مفيش إجابة غلط، وتقدري تتخطي أي سؤال.',go:'يلا نبدأ',next:'التالي',skip:'تخطي',prev:'رجوع',
+  sd:'خلصنا 🤍',sp:'ابعتيلي إجاباتك على أي تطبيق تحبيه:',wa:'واتساب',ig:'إنستجرام',cp:'نسخ النص',cpd:'اتنسخ 📋 الصقيه في الشات',cpf:'اضغطي مطولاً على النص اللي فوق وانسخيه 📋',edit:'تعديل الإجابات',opt:'لو حابة بس 🤍',
+  sent:'شكراً 🤍 إجاباتك بتساعدني أجهّز المفاجأة. نتقابل نص الليل ✨',hi:'إجاباتي 🎆',none:'لسه هفكر 🙂',hint:'🎆 ليلة رأس السنة ليها كود تاني: السنة اللي جاية'}};
+let pi=0,ans=Array(PQ.length).fill('');try{const a=JSON.parse(localStorage.getItem(ANS)||'[]');a.forEach((v,i)=>{if(i<ans.length&&typeof v==='string')ans[i]=v})}catch(e){}
+const sentFlag=()=>{try{return !!localStorage.getItem(SENT)}catch(e){return false}};
+let st='wait',qi=0,picks=[-1,-1,-1,-1,-1],tick=0,bigN=0;
+const el=document.createElement('div');el.id='ny';el.hidden=true;
+let stars='';for(let i=0;i<14;i++)stars+='<i style="left:'+(R()*98|0)+'%;top:'+(R()*96|0)+'%;animation-delay:-'+(R()*3).toFixed(1)+'s"></i>';
+el.innerHTML='<div class="ns" aria-hidden="true">'+stars+'</div><canvas id="nyfx" aria-hidden="true"></canvas><div id="nyBig" aria-hidden="true"></div><div id="nyBody" style="display:contents"></div>';
+document.body.appendChild(el);
+const body=el.querySelector('#nyBody'),big=el.querySelector('#nyBig'),cv=el.querySelector('#nyfx'),cx=cv.getContext('2d');
+const T=()=>S[LANG==='ar'?'ar':'en'],L=()=>LANG==='ar'?'ar':'en';
+/* ---- light fireworks: runs only while particles exist ---- */
+let P=[],run=0,W=0,H=0,D=1,last=0;
+const PAL=[['#fff3c4','#f7cf68','#e7b04a'],['#ffd0de','#f58aa8','#ffffff'],['#dff0ff','#9cc7ff','#ffffff']];
+function fit(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D}
+function go(){if(!run){run=1;last=performance.now();requestAnimationFrame(fr)}}
+function boom(x,y,c){for(let i=0;i<44;i++){const a=i/44*6.283+R()*.1,v=60+R()*150;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1+R()*.7,t:0,c:c[R()*c.length|0]})}}
+function rocket(){P.push({k:1,x:W*(.15+R()*.7),y:H+6,vx:0,vy:-(H*.7)/.9,l:.9,t:0,c:PAL[R()*3|0]});go()}
+function fr(n){if(!run)return;const dt=Math.min(.05,(n-last)/1e3);last=n;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+ for(let i=P.length-1;i>=0;i--){const p=P[i];p.t+=dt;
+  if(p.k){p.y+=p.vy*dt;cx.globalAlpha=1;cx.fillStyle='#fff';cx.fillRect(p.x-1,p.y,2,9);if(p.t>=p.l){boom(p.x,p.y,p.c);P.splice(i,1)}}
+  else{const a=1-p.t/p.l;if(a<=0){P.splice(i,1);continue}p.vx*=.97;p.vy=p.vy*.97+70*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.globalAlpha=a;cx.strokeStyle=p.c;cx.lineWidth=2;cx.lineCap='round';cx.beginPath();cx.moveTo(p.x-p.vx*.04,p.y-p.vy*.04);cx.lineTo(p.x,p.y);cx.stroke()}}
+ cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+ if(P.length)requestAnimationFrame(fr);else{run=0;cx.clearRect(0,0,W,H)}}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function finale(n){if(RM)return;fit();try{tone(1046.5,1.6,.02,0,3000,.01);tone(1568,1.8,.016,.1,3000,.01)}catch(e){}
+ for(let i=0;i<(n||8);i++)setTimeout(()=>{if(!el.hidden)rocket()},i*480+R()*200);try{navigator.vibrate&&navigator.vibrate([40,30,40])}catch(e){}}
+/* ---- screens ---- */
+function render(){const t=T(),l=L();el.dir=l==='ar'?'rtl':'ltr';let h='';
+ if(st==='pintro'||st==='pq'||st==='psend')h=pHtml();else if(st==='wait')h='<div class="nc"><div class="nb"><i></i>'+t.eye+'</div><div class="ny27">2027</div><h2>'+t.wt+'</h2><p>'+t.ws+'</p><div class="nt"><div><b id="nD">0</b><small>'+t.d+'</small></div><div><b id="nH">00</b><small>'+t.h+'</small></div><div><b id="nM">00</b><small>'+t.m+'</small></div><div><b id="nS">00</b><small>'+t.s+'</small></div></div><button class="nbtn gh" data-a="close">'+t.back+'</button></div>';
+ else if(st==='intro')h='<div class="nc"><div class="ny27 big">2027</div><h2>'+t.it+'</h2><p>'+t.is+'</p><button class="nbtn" data-a="start">'+t.go+'</button></div>';
+ else if(st==='q'){const q=Q[qi];h='<div class="nc"><div class="ndots">'+Q.map((_,i)=>'<i class="'+(i<=qi?'on':'')+'"></i>').join('')+'</div><p class="nq">'+q.q[l]+'</p><div class="ngrid">'+q.o.map((o,i)=>'<button class="nopt'+(picks[qi]===i?' sel':'')+'" data-a="pick" data-i="'+i+'"><span>'+o[0]+'</span>'+o[l==='ar'?2:1]+'</button>').join('')+'</div><button class="nlink" data-a="skip">'+t.skip+'</button><p class="nhint">'+t.free+'</p></div>'}
+ else h='<div class="nc"><h2>'+t.rt+'</h2><canvas id="nyCard" width="1080" height="1350"></canvas><div class="nrow"><button class="nbtn" data-a="save">'+t.save+'</button><button class="nbtn gh" data-a="share">'+t.share+'</button></div>'+(typeof WA_NUMBER!=='undefined'&&WA_NUMBER?'<div class="nrow"><button class="nbtn gh" data-a="wa">'+t.wa+'</button></div>':'')+'<div class="nrow"><button class="nbtn gh" data-a="close">'+t.done+'</button></div><p class="nhint">'+t.opt+'</p></div>';
+ body.innerHTML=h;el.scrollTop=0;if(st==='res')draw();
+ if(st==='psend'){const x=body.querySelector('#nyTxt');if(x)x.value=msg()}
+ if(st==='pq'){const f=body.querySelector('#nyIn');if(f){f.value=ans[pi];try{f.focus({preventScroll:true})}catch(e){}}}
+ if(st==='wait'){if(sentFlag()){const q=body.querySelector('.nc p');q&&q.insertAdjacentHTML('afterend','<p class="nhint">'+PS[l].sent+'</p>')}cd()}hintNy()}
+function pHtml(){const l=L(),p=PS[l],n=PQ.length;
+ if(st==='pintro')return '<div class="nc"><div class="nb"><i></i>'+p.eye+'</div><div class="pe" style="margin-top:14px">🎆</div><h2>'+p.it+'</h2><p>'+p.is+'</p><p class="nhint">'+p.note+'</p>'+(sentFlag()?'<p class="nhint">'+p.sent+'</p>':'')+'<button class="nbtn" data-a="pgo">'+p.go+'</button></div>';
+ if(st==='pq'){const q=PQ[pi];return '<div class="nc"><div class="pc">'+(pi+1)+' / '+n+'</div><div class="pe">'+q.e+'</div><p class="nq">'+q.q[l]+'</p><input id="nyIn" class="nin" maxlength="120" autocomplete="off" placeholder="'+q.p[l]+'"><div class="nrow">'+(pi?'<button class="nbtn gh" data-a="pprev">'+p.prev+'</button>':'')+'<button class="nbtn" id="nyNx" data-a="pnext">'+(ans[pi].trim()?p.next:p.skip)+'</button></div><p class="nhint">'+p.note+'</p></div>'}
+ return '<div class="nc"><div class="pe">🤍</div><h2>'+p.sd+'</h2><p>'+p.sp+'</p><textarea id="nyTxt" class="nin" readonly rows="5" style="text-align:start;resize:none;font-size:13px"></textarea><div class="nrow"><button class="nbtn" data-a="pwa">'+p.wa+'</button>'+(NY_IG?'<button class="nbtn gh" data-a="pig">'+p.ig+'</button>':'')+'</div><div class="nrow"><button class="nbtn gh" data-a="pcp">'+p.cp+'</button></div><button class="nlink" data-a="pedit">'+p.edit+'</button><p class="nhint" id="nyMsg">'+p.opt+'</p></div>'}
+function msg(){const l=L(),p=PS[l],ls=PQ.map((q,i)=>ans[i].trim()?q.e+' '+q.s[l]+': '+ans[i].trim():null).filter(Boolean);return p.hi+'\n'+(ls.length?ls.join('\n'):p.none)}
+function note(t){const n=body.querySelector('#nyMsg');if(n)n.textContent=t}
+function afterSend(){try{localStorage.setItem(SENT,'1')}catch(e){}note(PS[L()].sent)}
+function copyTxt(){const x=body.querySelector('#nyTxt'),m=msg();let ok=false;
+ if(x){x.value=m;try{x.focus();x.select();x.setSelectionRange(0,99999);ok=document.execCommand('copy')}catch(e){}}
+ try{navigator.clipboard&&navigator.clipboard.writeText(m).then(()=>note(PS[L()].cpd),()=>{})}catch(e){}
+ return ok}
+function hintNy(){const h=document.getElementById('hintNy');if(h)h.textContent=PS[L()].hint}
+function cd(){const df=NY_UNLOCK-Date.now();
+ if(df<=0){clearInterval(tick);big.classList.remove('on');st='intro';render();finale(10);return}
+ const v=[Math.floor(df/864e5),Math.floor(df/36e5)%24,Math.floor(df/6e4)%60,Math.floor(df/1e3)%60];
+ ['nD','nH','nM','nS'].forEach((id,i)=>{const e=el.querySelector('#'+id);if(e){const x=i?String(v[i]).padStart(2,'0'):String(v[i]);if(e.textContent!==x)e.textContent=x}});
+ if(df<=10500){const n=Math.ceil(df/1e3);if(n!==bigN){bigN=n;big.innerHTML='<b>'+n+'</b>';big.classList.add('on')}}else big.classList.remove('on')}
+/* ---- result card ---- */
+function lines(){const l=L();return Q.map((q,i)=>picks[i]<0?null:[q.k[l],q.o[picks[i]][0]+'  '+q.o[picks[i]][l==='ar'?2:1]]).filter(Boolean)}
+function draw(){const c=el.querySelector('#nyCard');if(!c)return;const x=c.getContext('2d'),t=T(),l=L(),rtl=l==='ar';
+ const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#2b1f6e');g.addColorStop(.5,'#15153f');g.addColorStop(1,'#080a22');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<90;i++){x.fillStyle='rgba(255,243,196,'+(.2+rnd()*.6)+')';x.beginPath();x.arc(rnd()*1080,rnd()*1350,.8+rnd()*2.2,0,6.283);x.fill()}
+ const rg=x.createRadialGradient(540,330,0,540,330,520);rg.addColorStop(0,'rgba(231,176,74,.28)');rg.addColorStop(1,'rgba(231,176,74,0)');x.fillStyle=rg;x.fillRect(0,0,1080,900);
+ x.textAlign='center';x.direction=rtl?'rtl':'ltr';x.strokeStyle='rgba(231,176,74,.55)';x.lineWidth=3;x.strokeRect(36,36,1008,1278);
+ x.fillStyle='#f7d694';x.font='600 34px '+(rtl?'Tajawal':'Poppins')+',sans-serif';try{x.letterSpacing=rtl?'0px':'10px'}catch(e){}x.fillText(t.name,540,150);
+ const tg=x.createLinearGradient(260,200,820,460);tg.addColorStop(0,'#fff3c4');tg.addColorStop(.55,'#e7b04a');tg.addColorStop(1,'#f58aa8');x.fillStyle=tg;x.font='italic 700 250px "Playfair Display",Georgia,serif';try{x.letterSpacing='0px'}catch(e){}x.fillText('2027',540,420);
+ x.fillStyle='#e6dcf0';x.font='italic 500 40px '+(rtl?'Amiri':'"Cormorant Garamond"')+',serif';x.fillText(t.of,540,500);
+ const ls=lines();let y=640;
+ if(!ls.length){x.fillStyle='#fff7ee';x.font='italic 600 54px '+(rtl?'Amiri':'"Cormorant Garamond"')+',serif';t.empty.split('|').forEach((s,i)=>x.fillText(s,540,700+i*76))}
+ else{const gap=Math.min(125,560/ls.length);y=600+(560-gap*ls.length)/2+30;ls.forEach(([a,b])=>{x.fillStyle='#f7cf68';x.font='600 26px '+(rtl?'Tajawal':'Poppins')+',sans-serif';x.fillText(a,540,y);x.fillStyle='#fff7ee';x.font='600 50px '+(rtl?'Tajawal':'Poppins')+',sans-serif';x.fillText(b,540,y+58);y+=gap})}
+ x.fillStyle='#b9acd0';x.font='500 30px '+(rtl?'Tajawal':'Poppins')+',sans-serif';x.fillText(t.foot,540,1270)}
+function blob(cb){const c=el.querySelector('#nyCard');c&&c.toBlob(cb,'image/png')}
+/* ---- actions ---- */
+function open_(force){scene='ny';document.body.classList.add('nyon');el.hidden=false;fit();clearInterval(tick);pi=0;st=(force||Date.now()>=NY_UNLOCK)?'intro':(Date.now()>=NY_CD?'wait':'pintro');qi=0;picks=[-1,-1,-1,-1,-1];bigN=0;render();
+ if(st==='wait')tick=setInterval(cd,1000);else if(st==='intro')finale(10)}
+function close_(){clearInterval(tick);P=[];run=0;big.classList.remove('on');el.hidden=true;document.body.classList.remove('nyon');scene='s1'}
+window.nyOpen=open_;
+function next(){qi++;if(qi>=Q.length){st='res';try{localStorage.setItem(KEY,JSON.stringify(picks))}catch(e){}render();finale(6)}else render()}
+el.addEventListener('input',e=>{if(e.target.id==='nyIn'){ans[pi]=e.target.value;const b=body.querySelector('#nyNx');if(b)b.textContent=e.target.value.trim()?PS[L()].next:PS[L()].skip}});
+el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nyIn'){e.preventDefault();const b=body.querySelector('#nyNx');b&&b.click()}});
+el.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='close')close_();
+ else if(a==='pgo'){st='pq';pi=0;render()}
+ else if(a==='pnext'){ans[pi]=(body.querySelector('#nyIn')||{value:ans[pi]}).value;try{localStorage.setItem(ANS,JSON.stringify(ans))}catch(e){}if(pi>=PQ.length-1){st='psend'}else pi++;render()}
+ else if(a==='pprev'){ans[pi]=(body.querySelector('#nyIn')||{value:ans[pi]}).value;pi=Math.max(0,pi-1);render()}
+ else if(a==='pedit'){st='pq';pi=0;render()}
+ else if(a==='pwa'){window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg()),'_blank');afterSend()}
+ else if(a==='pcp'){note(copyTxt()?PS[L()].cpd:PS[L()].cpf)}
+ else if(a==='pig'){const ok=copyTxt();note(ok?PS[L()].cpd:PS[L()].cpf);window.open('https://ig.me/m/'+NY_IG,'_blank');try{localStorage.setItem(SENT,'1')}catch(e){}}
+ else if(a==='start'){st='q';qi=0;render()}
+ else if(a==='pick'){picks[qi]=+b.dataset.i;body.querySelectorAll('.nopt').forEach(n=>n.classList.remove('sel'));b.classList.add('sel');try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}setTimeout(next,320)}
+ else if(a==='skip'){picks[qi]=-1;next()}
+ else if(a==='save')blob(bl=>{const u=URL.createObjectURL(bl),k=document.createElement('a');k.href=u;k.download='nrmeen-2027.png';document.body.appendChild(k);k.click();k.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)})
+ else if(a==='share')blob(bl=>{const f=new File([bl],'nrmeen-2027.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else{const u=URL.createObjectURL(bl),k=document.createElement('a');k.href=u;k.download='nrmeen-2027.png';k.click()}})
+ else if(a==='wa'){const ls=lines().map(x=>x[1].replace(/\s+/g,' ')).join(' · ');window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(T().wam+ls),'_blank')}});
+const lb=document.getElementById('langBtn');if(lb)lb.addEventListener('click',()=>setTimeout(()=>{hintNy();if(!el.hidden)render()},120));hintNy();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!el.hidden&&st==='res')draw()});
+addEventListener('resize',()=>{if(!el.hidden)fit()});
+})();
+</script>
+<script id="cl-js">
+/* birthday code: opens on Sundays only (Cairo time); other days show the closed screen (?preview bypasses) */
+window.closedGate={
+  isOpen:()=>{if(/preview/.test(location.search))return true;try{return new Date().toLocaleDateString('en-US',{weekday:'short',timeZone:'Africa/Cairo'})==='Sun'}catch(e){return new Date().getDay()===0}},
+  show:()=>{
+    document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active','leaving'));
+    $('sc').classList.add('active');scene='sc';scrollTo(0,0);
+    $('scNote').hidden=false;
+    const sm=$('scMus');
+    sm.onclick=()=>startMusic();
+    bgm.addEventListener('play',()=>sm.classList.add('gone'));
+    bgm.addEventListener('error',()=>sm.classList.add('gone'));
+    if(!bgm.paused)sm.classList.add('gone');else startMusic();
+  }
+};
+</script>
+<style id="bk-css">
+#bk{position:fixed;left:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;padding:8px 14px;border-radius:30px;border:1px solid rgba(201,151,63,.65);background:rgba(255,253,249,.92);color:#8a2a52;font:700 12.5px 'Tajawal','Poppins',sans-serif;box-shadow:0 8px 20px rgba(138,42,82,.18);cursor:pointer;touch-action:manipulation}
+#bk:active{transform:scale(.95)}
+html[lang] .screen{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+</style>
+<button type="button" id="bk"></button>
+<script id="bk-js">
+(function(){
+const T={s1:['↻ نبدأ من جديد ✨','↻ Fresh start ✨'],sw:['→ ارجعي للقفل 🔐','← Back to the lock 🔐'],sc:['→ ارجعي للقفل 🤍','← Back to the lock 🤍'],
+s2:['→ ارجعي للقفل 🔐','← Back to the lock 🔐'],s3:['→ ارجعي للسهم 🏹','← Back to the arrow 🏹'],s4:['→ ارجعي للتورتة 🎂','← Back to the cake 🎂'],
+s5:['→ ارجعي للهدية 🎁','← Back to the gift 🎁'],ny:['↻ ارجعي للبداية 🎆','↻ Back to the start 🎆']};
+const PREV={sw:'s1',sc:'s1',s2:'s1',s3:'s2',s4:'s3',s5:'s4'};
+const b=document.getElementById('bk'),cur=()=>{const n=document.getElementById('ny');return n&&!n.hidden?'ny':scene};
+let going=false;const real=show;
+/* a late timer from the cake must not jump forward after going back */
+show=id=>{if(id==='s4'&&scene!=='s3'&&!going)return;real(id)};
+const paint=()=>{const t=T[cur()];if(t){const x=t[LANG==='ar'?0:1];if(b.textContent!==x)b.textContent=x}};
+b.onclick=e=>{e.stopPropagation();const c=cur(),to=PREV[c];
+  if(!to){location.reload();return}
+  going=true;
+  if(c==='s3'||c==='s4'||c==='s5')document.getElementById('replay').onclick();
+  document.getElementById('scNote').hidden=true;
+  show(to);setTimeout(()=>{going=false;paint()},250)};
+paint();setInterval(paint,300);
 })();
 </script>
 </body></html>
