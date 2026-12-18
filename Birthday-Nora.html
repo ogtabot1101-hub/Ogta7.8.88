@@ -2687,7 +2687,7 @@ if(typeof _show==='function')window.show=function(id){const cur=document.querySe
 <script id="ny-js">
 (function(){
 'use strict';
-const NY_CODE='2027',NY_UNLOCK=new Date('2027-01-01T00:00:00+02:00').getTime(),KEY='nora_ny27',NY_CD=NY_UNLOCK-2*864e5/* countdown page shows only in the last 2 days */,R=Math.random;
+const NY_CODE='2027',NY_UNLOCK=new Date('2027-01-01T00:00:00+02:00').getTime(),KEY='nora_ny27',NY_CD=new Date('2026-12-26T00:00:00+02:00').getTime()/* countdown page opens from Dec 26 */,R=Math.random;
 window.nyCode=NY_CODE;window.nyTestCode='1101'/* TEST: opens New Year page directly, skips the date gate. delete before sending */;
 const Q=[
  {k:{en:'Vibe',ar:'مزاج السنة'},q:{en:'The vibe of my year',ar:'مزاج سنتي'},o:[['🌿','Calm','هادي'],['✨','Glowing','مشعشع'],['🧭','Adventurous','مغامرة'],['🧸','Cozy','دافي']]},
