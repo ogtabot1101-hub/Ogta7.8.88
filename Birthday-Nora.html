@@ -3216,7 +3216,14 @@ window.mixOpen=function(done){
   }
 
   function moon(){const ar=l==='ar';
-   const L=ar?["مشفتش في حياتي حد زيك","ضحكتك بتنوّر أي مكان تدخليه","وسط كل النجوم دي، إنتي اللي عيني بتروحلها","بتمنالك سنة تليق بيكي، وكل أمنية تقرّب منك","كل سنة وإنتي أحلى نجمة 🤍"]:["I have never met anyone like you","your smile lights up every room you walk into","out of all these stars, you are the one my eyes find","may this year be as kind to you as you deserve","happy new year, my favorite star 🤍"];
+   const L=ar?["كل ما أبص لملامحك بحس إني بشوف أجمل صدفة في عمري",
+"عيونك دي أحلى عيون شفتها في حياتي",
+"بجد أنا وقعت بطريقة مش طبيعية",
+"مدلوق عليكي جامد ومبسوط أوي بالوقعة دي",
+"كل سنة وإنتي أحلى ملاك🤍"]:["You have the most stunning eyes",
+"My horizon, everything about your look is just unreal",
+"Not gonna lie, I fell for you so hard",
+"Happy New Year, my angle 🤍"];
    pg.innerHTML='<div class="mxVip"><canvas></canvas><div class="mxH">'+(ar?'كل سنة وإنتي طيبة يا نرمين':'Happy New Year, Nrmeen')+'</div><div class="mxCon" dir="ltr"><canvas></canvas></div><div class="mxOrb" dir="ltr"><div class="mxGl"></div><div class="mxScn"><div class="mxRg mxR3"><b><i></i></b></div><div class="mxRg mxR2"><b><i></i></b></div><canvas class="mxMn" width="360" height="360"></canvas><div class="mxRg mxR1"><b><i></i><i style="top:auto;bottom:-3px"></i></b></div></div></div><div class="mxLine off"></div><button type="button" class="mxTr">'+(ar?'التالي ←':'Next →')+'</button><button type="button" class="mxBack">'+(ar?'ارجعي للقطة 🐾':'Back to the cat 🐾')+'</button></div>';
    const V=pg.querySelector('.mxVip'),line=V.querySelector('.mxLine');V.querySelector('.mxBack').onclick=cat;V.querySelector('.mxTr').onclick=()=>window.treeOpen&&window.treeOpen();
    spin(V.querySelector('.mxMn'),V.querySelector('.mxOrb'));sky(V.querySelector(':scope>canvas'));constel(V.querySelector('.mxCon canvas'));tilt(V);
