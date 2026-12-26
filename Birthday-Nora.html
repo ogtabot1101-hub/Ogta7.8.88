@@ -3720,7 +3720,7 @@ const place=()=>{const z=[...document.querySelectorAll('#keypad button')].find(b
 addEventListener('scroll',()=>place(),true);addEventListener('resize',()=>place());
 const paint=()=>{const on=onLock(),ar=document.documentElement.lang==='ar';if(on)ticks++;else{ticks=0;open=false;c.classList.remove('on');c.style.display='none'}
 l.textContent=ar?'دوسي هنا':'Tap here';m.setAttribute('aria-label',l.textContent);
-const t=ar?'💗 بصي.. دوسي على ختم القلب اللي في جوابي':'💗 Psst… tap the heart seal on my letter';if(c.textContent!==t)c.textContent=t;c.dir=ar?'rtl':'ltr';
+const t=ar?'💗 فيه سر في جواب عيد ميلادك.. ابقى دوسي على القلب':'💗 There’s a secret on ur birthday letter.. Tap the heart';if(c.textContent!==t)c.textContent=t;c.dir=ar?'rtl':'ltr';
 m.style.display=on&&!open?'grid':'none';l.style.display=on&&!open&&!tapped?'block':'none';place()};
 const close=()=>{clearTimeout(timer);c.classList.remove('on');hide=setTimeout(()=>{c.style.display='none';open=false;paint()},500)};
 const show=()=>{tapped=true;try{localStorage.setItem('shTapped','1')}catch(e){}clearTimeout(hide);clearTimeout(timer);open=true;paint();c.style.display='block';c.offsetWidth;c.classList.add('on');timer=setTimeout(close,5000)};
