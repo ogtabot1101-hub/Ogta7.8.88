@@ -1086,6 +1086,11 @@ html[lang] #mix .mxVip .mxLine{display:block!important;min-height:6em;padding:0 
 .mxBar.on{opacity:1;visibility:visible}
 .mxBar button{padding:8px 20px;border-radius:30px;border:1px solid #ffe9b077;background:#ffffff0d;color:#fff6dc;font:600 14px Cairo,sans-serif;cursor:pointer}
 </style>
+<style id="moon-type">
+html[lang] .wh-tx{white-space:pre-line}
+html[lang] #mix .mxVip .mxLine{font-family:'Playfair Display','Cormorant Garamond',Georgia,serif!important;font-style:italic;font-weight:600!important;font-size:clamp(21px,min(6vw,4.2dvh),38px)!important;line-height:1.65!important;max-width:min(720px,96vw)!important;color:#fff!important;text-shadow:0 1px 2px #001018,0 0 6px #001018,0 0 18px #001018cc!important}
+html[lang=ar] #mix .mxVip .mxLine,#mix .mxVip[dir=rtl] .mxLine{font-family:Amiri,Cairo,serif!important;font-style:normal;font-weight:700!important;font-size:clamp(23px,min(6.4vw,4.6dvh),42px)!important}
+</style>
 </head><body class="lock">
 <canvas id="amb" aria-hidden="true"></canvas>
 <div id="boot" role="status" aria-live="polite"><div class="bw"><div class="bheart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><div class="bt" id="bootT">Getting something ready…</div><div class="bl"><i></i></div></div></div>
@@ -1286,7 +1291,7 @@ en:{
  wEyeLoad:`CHAPTER 20 · LOADING`,wEyeNear:`LESS THAN 24 HOURS`,wEyeSoon:`ALMOST TIME · UNDER 1 HOUR`,wPriv:`Private edition · for Nrmeen`,wr2:`Every little detail here was picked on purpose.`,wr3:`Worth the wait, I promise 🤍`,wr4:`The best part is saved for last ✨`,wEyeGo:`IT'S TIME · CHAPTER 20`,frs:`Lessa shwaya.. bas el wa2t bey3addi 😄️`,prog:`Preparing your day...`,
  timer:`Time left`,days:`days`,hours:`hours`,min:`min`,sec:`sec`,
  wnote:`Good things take a little patience. Come back when the clock hits zero.. and bring a wish ready`,
- wWhisper:`It's not just a heart.. there's a small secret above the letter 🤍`,
+ wWhisper:`It's not just a heart.. there's a small secret above the letter 🤍\nAnd the moon is hiding something too.. play with it 🌙`,
  capHead:`Time Capsule · Wish for 20`,capUnl:`Unlocks Nov 26`,capPh:`Write a secret wish for your 20th...`,capSave:`Lock`,
  capSaved:`Wish locked in capsule for Nov 26`,capEdit:`Edit`,now:`Right now: `,
  wBack:`Back`,remind:`Remind me 🔔`,wOpen:`Open your surprise`,opening:`Opening…`,
@@ -1316,7 +1321,7 @@ ar:{
  wEyeLoad:`سنة 20 · بتحمل...`,wEyeNear:`أقل من 24 ساعة`,wEyeSoon:`قربنا خلاص · أقل من ساعة`,wPriv:`نسخة خاصة · لنرمين`,wr2:`كل تفصيلة هنا متختارة عن قصد وبحب.`,wr3:`وعد، هتستاهل الانتظار 🤍‏`,wr4:`أحلى جزء سايبه للآخر ✨‏`,wEyeGo:`جه الوقت · سنة 20 🎉`,frs:`لسه شوية.. بس الوقت بيعدي بسرعة 😄‏`,prog:`بنجهز ليومك الحلو...`,
  timer:`الوقت المتبقي`,days:`يوم`,hours:`ساعة`,min:`دقيقة`,sec:`ثانية`,
  wnote:`الحاجات الحلوة بتحب الصبر شوية. ارجعي هنا أول ما العداد يوصل صفر.. وجهزي أمنية حلوة تتمنيها`,
- wWhisper:`القلب مش للزينة.. في سر صغير فوق الجواب 🤍‏`,
+ wWhisper:`القلب مش للزينة.. في سر صغير فوق الجواب 🤍‏\nوالقمر كمان مخبي لك حاجة.. العبي بيه 🌙‏`,
  capHead:`كبسولة الزمن · أمنية الـ 20`,capUnl:`هتتفتح 26 نوفمبر`,capPh:`اكتبي أمنية سرية لسنتك الـ 20...`,capSave:`اقفليها`,
  capSaved:`أمنيتك اتحفظت في الكبسولة ليوم 26 نوفمبر 🤍‏`,capEdit:`تعديل`,now:`الوقت دلوقتي: `,
  wBack:`رجوع`,remind:`فكرني في الميعاد 🔔‏`,wOpen:`افتحي مفاجأتك`,opening:`بنفتح النتيجة...`,
@@ -3777,10 +3782,10 @@ const place=()=>{const z=[...document.querySelectorAll('#keypad button')].find(b
 addEventListener('scroll',()=>place(),true);addEventListener('resize',()=>place());
 const paint=()=>{const on=onLock(),ar=document.documentElement.lang==='ar';if(on)ticks++;else{ticks=0;open=false;c.classList.remove('on');c.style.display='none'}
 l.textContent=ar?'دوسي هنا':'Tap here';m.setAttribute('aria-label',l.textContent);
-const t=ar?'‏💗 فيه سر في جواب عيد ميلادك.. ابقى دوسي على القلب':'💗 There’s a secret on ur birthday letter.. Tap the heart';if(c.textContent!==t)c.textContent=t;c.dir=ar?'rtl':'ltr';
+const t=ar?'‏💗 فيه سر في جواب عيد ميلادك.. ابقى دوسي على القلب\n🌙 والقمر كمان مخبي لك حاجة.. العبي بيه':'💗 There’s a secret on ur birthday letter.. Tap the heart\n🌙 And the moon is hiding something.. play with it';c.style.whiteSpace='pre-line';if(c.textContent!==t)c.textContent=t;c.dir=ar?'rtl':'ltr';
 m.style.display=on&&!open?'grid':'none';l.style.display=on&&!open&&!tapped?'block':'none';place()};
 const close=()=>{clearTimeout(timer);c.classList.remove('on');hide=setTimeout(()=>{c.style.display='none';open=false;paint()},500)};
-const show=()=>{tapped=true;try{localStorage.setItem('shTapped','1')}catch(e){}clearTimeout(hide);clearTimeout(timer);open=true;paint();c.style.display='block';c.offsetWidth;c.classList.add('on');timer=setTimeout(close,5000)};
+const show=()=>{tapped=true;try{localStorage.setItem('shTapped','1')}catch(e){}clearTimeout(hide);clearTimeout(timer);open=true;paint();c.style.display='block';c.offsetWidth;c.classList.add('on');timer=setTimeout(close,9000)};
 m.onclick=l.onclick=show;c.onclick=close;
 paint();setInterval(paint,300);
 })();
