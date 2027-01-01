@@ -1091,6 +1091,7 @@ html[lang] .wh-tx{white-space:pre-line}
 html[lang] #mix .mxVip .mxLine{font-family:'Playfair Display','Cormorant Garamond',Georgia,serif!important;font-style:italic;font-weight:600!important;font-size:clamp(21px,min(6vw,4.2dvh),38px)!important;line-height:1.65!important;max-width:min(720px,96vw)!important;color:#fff!important;text-shadow:0 1px 2px #001018,0 0 6px #001018,0 0 18px #001018cc!important}
 html[lang=ar] #mix .mxVip .mxLine,#mix .mxVip[dir=rtl] .mxLine{font-family:Amiri,Cairo,serif!important;font-style:normal;font-weight:700!important;font-size:clamp(23px,min(6.4vw,4.6dvh),42px)!important}
 </style>
+<style id="moon-note">.mxVoiceHint{flex-basis:100%;font:400 13px/1.6 Cairo,sans-serif;color:#ffe9b0;opacity:.75}</style>
 </head><body class="lock">
 <canvas id="amb" aria-hidden="true"></canvas>
 <div id="boot" role="status" aria-live="polite"><div class="bw"><div class="bheart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><div class="bt" id="bootT">Getting something ready…</div><div class="bl"><i></i></div></div></div>
@@ -3267,13 +3268,13 @@ window.mixOpen=function(done){
     else{const big=txt.startsWith('My Horizon'),c=Array.from(txt);line.classList.remove('tp');line.style.whiteSpace='pre-line';line.style.textWrap='balance';let i=0;const on=document.createElement('span'),rest=document.createElement('span');rest.style.visibility='hidden';rest.textContent=txt;line.replaceChildren(on,rest);(function st(){if(!alive())return;const t=c.slice(0,++i).join('');on.textContent=t;rest.textContent=c.slice(i).join('');if(t.endsWith('surreal'))star();if(i<c.length)setTimeout(st,t.endsWith('..')?650:65);else setTimeout(cb,big?5000:900)})()}};
    const star=()=>{const e=document.createElement('i');e.style.cssText='position:absolute;z-index:5;pointer-events:none;top:14%;left:-30%;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff6d0);filter:drop-shadow(0 0 6px #ffe9b0)';V.appendChild(e);if(e.animate)e.animate([{transform:'translate(0,0) rotate(18deg)',opacity:0},{opacity:1,offset:.2},{transform:'translate(150vw,48vw) rotate(18deg)',opacity:0}],{duration:1500,easing:'ease-in'});setTimeout(()=>e.remove(),1500)};
    const glow=()=>{const m=V.querySelector('.mxMn'),p=(k+1)/L.length;if(m){m.style.transition='filter 1.6s';m.style.filter='brightness('+(1+p*.3)+') drop-shadow(0 0 '+Math.round(p*34)+'px rgba(255,226,160,'+p*.8+'))'}};
-   {const O=V.querySelector('.mxOrb'),sc=V.querySelector('.mxScn'),h=document.createElement('div');h.dir=ar?'rtl':'ltr';h.className='mxTip';h.textContent=ar?'حرّكي القمر في كل اتجاه 🌙\u200F':'Swipe the moon every way 🌙';O.after(h);
+   {const O=V.querySelector('.mxOrb'),sc=V.querySelector('.mxScn'),h=document.createElement('div');h.dir=ar?'rtl':'ltr';h.className='mxTip';h.textContent=ar?'حرّكي القمر يمين وشمال 🌙\u200F':'Swipe the moon left & right 🌙';O.after(h);
    const again=document.createElement('button');again.type='button';again.className='mxAgain';again.textContent=ar?'💌 اقري الرسالة تاني':'💌 Read the message again';again.onclick=()=>reveal();
    const seen=()=>{h.replaceWith(again)};if(window.mxSeen)seen();
    let p=null,X=0,Y=0,open=false;sc.style.transition='translate .25s';
    const end=()=>{p=null;sc.style.translate='0 0'};
    O.addEventListener('pointerdown',e=>{p={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};O.setPointerCapture(e.pointerId)});O.addEventListener('pointerup',end);O.addEventListener('pointercancel',end);
-   O.addEventListener('pointermove',e=>{if(!p||open)return;X+=Math.abs(e.clientX-p.x);Y+=Math.abs(e.clientY-p.y);p.x=e.clientX;p.y=e.clientY;const cl=v=>Math.max(-22,Math.min(22,v*.3));sc.style.translate=cl(e.clientX-p.sx)+'px '+cl(e.clientY-p.sy)+'px';if(!window.mxSeen&&X>220&&Y>220)reveal()});
+   O.addEventListener('pointermove',e=>{if(!p||open)return;X+=Math.abs(e.clientX-p.x);Y+=Math.abs(e.clientY-p.y);p.x=e.clientX;p.y=e.clientY;const cl=v=>Math.max(-22,Math.min(22,v*.3));sc.style.translate=cl(e.clientX-p.sx)+'px '+cl(e.clientY-p.sy)+'px';if(!window.mxSeen&&(X>160||Y>160))reveal()});
    function reveal(){if(open)return;open=true;window.mxSeen=true;V.dataset.secret='1';end();V.scrollTop=0;
     const vr=V.getBoundingClientRect(),or=O.getBoundingClientRect(),W=V.clientWidth,H=V.clientHeight,mx=W/2,my=H*.2;
     O.style.translate='0 '+(my-(or.top-vr.top+or.height/2))+'px';O.style.scale='.85';V.classList.add('sec');
@@ -3288,7 +3289,14 @@ window.mixOpen=function(done){
     let au=null,muted=[];const duck=q=>{if(q){if(!muted.length){muted=[document.getElementById('bgm'),window.__mixAud].filter(m=>m&&!m.muted);muted.forEach(m=>m.muted=true)}}else{muted.forEach(m=>m.muted=false);muted=[]}};const VOICE=window.NORA_VOICE||'';
     if(VOICE){au=new Audio(VOICE);au.addEventListener('play',()=>duck(true));au.addEventListener('pause',()=>duck(false));const hear=document.createElement('button');hear.type='button';hear.textContent='اسمعيني 🎧';bar.appendChild(hear);
      const play=()=>au.play().then(()=>hear.style.display='none').catch(()=>hear.style.display='');hear.onclick=play;au.onended=()=>{hear.textContent='اسمعيني تاني 🎧';hear.style.display=''};later(play,1800)}
-    const c=document.createElement('button');c.type='button';c.textContent='ارجعي للقمر 🌙';bar.appendChild(c);later(()=>bar.classList.add('on'),12500);
+    const c=document.createElement('button');c.type='button';c.textContent='ارجعي للقمر 🌙';bar.appendChild(c);
+    const note=document.createElement('div');note.className='mxVoiceHint';bar.prepend(note);
+    const done=()=>{note.style.display='none';c.style.display=''};
+    if(au){c.style.display='none';note.textContent='🎙️ فيه تسجيل صوتي شغال\u200F';
+     au.addEventListener('playing',()=>note.textContent='🎙️ فيه تسجيل صوتي شغال\u200F');
+     au.addEventListener('ended',done);au.addEventListener('error',done);later(done,90000);
+     later(()=>{if(au.paused&&!au.ended)note.textContent='🎙️ فيه تسجيل صوتي.. دوسي اسمعيني\u200F'},2600);later(()=>bar.classList.add('on'),1800)}
+    else{note.remove();later(()=>bar.classList.add('on'),12500)}
     const stop=()=>{on=false;timers.forEach(clearTimeout);clearInterval(watch);au&&au.pause()};
     const watch=setInterval(()=>{if(!V.isConnected)stop()},400);
     c.onclick=()=>{stop();d.style.opacity=0;cv.remove();V.classList.remove('sec');O.style.translate=O.style.scale='';setTimeout(()=>{d.remove();open=false;X=Y=0;delete V.dataset.secret;if(h.isConnected)seen()},1600)}}}
